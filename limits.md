@@ -26,32 +26,30 @@ Indeed $m=1/12-1/80+1/1792$, $p=1-1/4+9/320$ and $q=7/8$. This excludes $j=3$ as
 
 \newpage
 
-## A seven-dimensional affine space
+## A seven-dimensional space with a choice of strain
 
-Write $c$ for the density centroid, $f$ for the B volume fraction and $z$ for position in the centered unit cube. Supplement all translations by
+Let $f$ be the B volume fraction, $c$ the density centroid in the centered unit cube, and $C=\int\rho(z-c)(z-c)^\top dz$. Use principal axes of $C$ in decreasing eigenvalue order. Add to translations the fields
 $$
- u(z)=(W+tI)(z-c),\quad W^\top=-W,\quad t\in\mathbb R .
+ u=(W+tH)(z-c),\qquad W^\top=-W,\quad
+ H=I/\sqrt3\quad\text{or}\quad H=\mathrm{diag}(1,-1,0)/\sqrt2 .
 $$
-The four extra directions have zero weighted mean. Real trial functions suffice by complexification of the real symmetric quadratic forms. Since the skew and dilation parts are orthogonal pointwise,
+Choose just one $H$ below. The four added directions have zero weighted mean. Skew and diagonal parts are orthogonal in energy and mass, the latter because $HC$ is diagonal. Complexification gives the same bounds. The skew part costs $s|W|_F^2$ and has mass at least $|W|_F^2/12$ since $C\ge I/12$. For the two unit strains the energy coefficients are respectively
 $$
- b_s(u)=s|W|_F^2+3t^2(s+3\overline K)
- \le |W|_F^2+3t^2(3/2+11f/6).
+ 2s+3\overline K,\qquad 2\overline\mu-s .
 $$
-The unweighted covariance of the centered cube is $I/12$. Dropping the excess density only in the rotation term therefore gives
+Indeed the first is $s+3(\overline\lambda+s)+2(\overline\mu-s)$, including the full gradient term omitted in the initial version. Take the cheaper strain. Its coefficient is at most the weighted mean with weights $1/3,2/3$, namely $\overline K+4\overline\mu/3=3/2+43f/18$.
+
+Both strain masses are at least $\mathrm{tr}(C)/3$: the second averages the largest two eigenvalues. Put $R=(3f/(4\pi))^{1/3}$. Moving volume outside the ball about $c$ of radius $R$ into its missing interior only decreases the second moment, so
 $$
- \int\rho|u|^2 \ge |W|_F^2/12+
- t^2\left(\frac14+\frac32\int_B|z-c|^2\,dz\right).
+ \frac{\mathrm{tr}(C)}3 \ge \frac1{12}+\frac12\int_B |z-c|^2 dz
+ \ge \frac1{12}+\frac3{10} fR^2\ge\frac1{12}+\frac9{80}f^{5/3}.
 $$
-Among sets of volume $f$ in all space, the ball of volume $f$ about $c$ minimizes this moment: replacing missing inner points by exterior points can only increase it. Consequently
+The last step uses $\pi<22/7$. The tangent at $f=27/64$ gives $f^{5/3}\ge15f/16-81/512$. Hence
 $$
- \int_B|z-c|^2\,dz\ge \frac35\left(\frac{3}{4\pi}\right)^{2/3} f^{5/3}
- \ge f^2/5 .
+ 23\left[\frac1{12}+\frac9{80}\left(\frac{15f}{16}-\frac{81}{512}\right)\right]
+ -\left(\frac32+\frac{43f}{18}\right)=\frac{899}{122880}+\frac{85f}{2304}>0.
 $$
-For the last inequality use $\pi<22/7$ and $0\le f\le1$. This bound does not require the ball to fit in the cell. Thus
-$$
- N_7(s)\le\max\left\{12,\frac{18+22f}{1+(6/5)f^2}\right\}<23<12\pi^2/5 .
-$$
-Indeed $(138/5) f^2-22f+5$ has negative discriminant. For $4\le j\le6$ this gives $N_{j+1}(s)<D_j$, as claimed. In particular, mesh refinement, an improved shift, or better trial fields cannot rescue this particular bracket on this cube for these indices, even with exact free and Dirichlet spectra.
+Thus $N_7(s)<23<12\pi^2/5\le D_4$, excluding the bracket for $4\le j\le6$.
 
 ## Equal-density near-incompressible control
 

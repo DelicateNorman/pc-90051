@@ -82,14 +82,38 @@ def check(path,kind,receipt,inst):
     print('gain',g-old,'score',g,float(g),'C2',C,'CR threshold',receipt['cr_threshold'],'work',receipt['work_units'])
 
 def constants():
-    from sympy import symbols,integrate,discriminant,Rational as R
+    from sympy import symbols,integrate,Rational as R,Matrix,diag,eye,sqrt,trace,expand
     t=symbols('t')
     h=t-t**3/2
     m,p,q=[integrate(g,(t,-R(1,2),R(1,2))) for g in (h*h,h.diff(t)**2,h.diff(t))]
     assert (p+R(4,3)*(p-q*q))/m==R(21364,1919)<6*R('3.14')**2/5
-    assert discriminant(R(138,5)*t*t-22*t+5,t)==-68
+    # Rebuild both affine energies from the Lamé form, including all s terms.
+    f,s,x,y,z,d,g,h0=symbols('f s x y z d g h')
+    W=Matrix([[0,x,y],[-x,0,z],[-y,-z,0]])
+    C=diag(d+g+h0,d+g,d)  # d, g, h0 >= 0
+    rho=[]
+    for young,nu in [(2,-R(1,2)),(7,-R(1,4))]:
+        rho.append((young/(2*(1+nu)),young*nu/((1+nu)*(1-2*nu))))
+    mu,lam=[((1-f)*a+f*b)/2 for a,b in zip(*rho)]
+    energies=[]
+    for H in [eye(3)/sqrt(3),diag(1,-1,0)/sqrt(2)]:
+        A=W+t*H
+        E=(A+A.T)/2
+        energy=expand(s*trace(A.T*A)+(lam+s)*trace(A)**2+2*(mu-s)*trace(E.T*E))
+        e=energy.coeff(t,2)
+        assert expand(energy-s*trace(W.T*W)-e*t*t)==0
+        assert expand(trace(W*C*H.T))==0
+        assert expand(trace(H*C*H.T)-trace(C)/3) in (0,g/3+h0/6)
+        energies.append(e)
+    assert energies==[2*s+R(1,2)+11*f/6,2+8*f/3-s]
+    assert expand(energies[0]-(s+R(1,2)+11*f/6))==s
+    e=expand((energies[0]+2*energies[1])/3)
+    assert (R(3,4)/R(22,7))**2>R(3,8)**3
+    tangent=15*f/16-R(81,512)
+    assert expand((f**R(5,3)-tangent).subs(f,R(27,64)))==0
+    assert (f**R(5,3)-tangent).diff(f).subs(f,R(27,64))==0
+    assert expand(23*(R(1,12)+R(9,80)*tangent)-e)==R(899,122880)+85*f/2304
     assert 23<12*R('3.14')**2/5
-    assert (R(3,4)/R(22,7))**2>R(1,27)
     assert 24*(1+R(4097,400)*R(7,50))<6*R('3.14')**2
     print('verified integral constants and strict comparisons')
 
